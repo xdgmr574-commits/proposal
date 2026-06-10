@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Proposal 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    video.bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      object-fit: cover; /* video ko crop karke full screen cover karega */
+    }
+    h1 {
+      margin-top: 50px;
+      color: #fff;
+      font-size: 50px;
+      text-shadow: 2px 2px 5px #ff4081;
+    }
+    #yes, #no {
+      font-size: 22px;
+      padding: 12px 25px;
+      margin: 20px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    #yes {
+      background-color: #ff4081;
+      color: white;
+      box-shadow: 0 0 15px #ff4081;
+    }
+    #no {
+      background-color: #555;
+      color: white;
+      box-shadow: 0 0 15px #333;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 1px 1px 3px #000;
+    }
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff4081;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      animation: confettiFall 3s linear forwards;
+    }
+    @keyframes confettiFall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video muted autoplay -->
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="proposal.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <h1>Will you be mine forever? 💕</h1>
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+  <div id="message"></div>
+
+  <script>
+    let yesBtn = document.getElementById("yes");
+    let noBtn = document.getElementById("no");
+    let message = document.getElementById("message");
+
+    let noMessages = [
+      "Are you sure? 🥺",
+      "Think again... 💖",
+      "My heart is waiting... 💕",
+      "No can't be an option 😅",
+      "You know you want to say YES! 🌸",
+      "Without you, nothing feels right 💫",
+      "Come on, say YES already! 😍",
+      "No is broken, try YES! 🔥",
+      "You’re my destiny 💍",
+      "Every 'No' makes me love you more 💕",
+      "Yes is the only true answer 🌹",
+      "Don’t make me wait forever 🥰",
+      "My world shines with your YES ✨",
+      "No disappears when love is real 💖",
+      "Say YES and make me the happiest! 🌸"
+    ];
+    let clickCount = 0;
+
+    yesBtn.addEventListener("click", () => {
+      message.innerHTML = "Yay! You made me the happiest! 💍💖";
+      // Confetti burst
+      for (let i = 0; i < 50; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = Math.random() * window.innerHeight + "px";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    });
+
+    noBtn.addEventListener("click", () => {
+      message.innerHTML = noMessages[clickCount % noMessages.length];
+
+      // Yes grows faster
+      let yesSize = 22 + clickCount * 15; 
+      yesBtn.style.fontSize = yesSize + "px";
+
+      // No shrinks
+      let noSize = 22 - clickCount * 2; 
+      if (noSize > 8) {
+        noBtn.style.fontSize = noSize + "px";
+      } else {
+        noBtn.style.fontSize = "8px"; // minimum size
+      }
+
+      // No button moves randomly
+      let x = Math.random() * (window.innerWidth - 100);
+      let y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      clickCount++;
+
+      // Falling heart
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    });
+  </script>
+</body>
+</html>
